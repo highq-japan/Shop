@@ -51,7 +51,7 @@
       <div class="name" id="name">하이퀄리티재팬 스토어</div>
       <div class="badges" id="badges">
         <span class="badge hot">🚚 국내 재고 · 당일 발송</span>
-        <span class="badge">🇯🇵 일본 정품</span>
+        <span class="badge" id="badgeOrigin">🇯🇵 일본 정품</span>
       </div>
       <p class="note" id="note">인스타 안에서는 네이버 로그인이 잘 안 돼요.<br>아래 버튼으로 열면 바로 구매할 수 있어요 🙌</p>
 
@@ -69,6 +69,7 @@
 // ── 상품 목록 ───────────────────────────────────────────────
 // 새 상품은 맨 아래에 한 줄 추가: '번호': { name: '이름', url: '네이버 링크', img: 'img/번호.jpg' }
 // img는 없어도 돼요 (없으면 사진 없이 나와요).
+// badge는 '🇯🇵 일본 정품' 대신 보여 줄 말 (국내 매장에서 산 상품에만 넣기).
 var STORE = 'https://smartstore.naver.com/highqual_japan';
 var PRODUCTS = {
   '1':  { name: '몽벨 선글라스',          url: 'https://mkt.shopping.naver.com/link/693142a0f546936bc0c3fcd3' },
@@ -84,6 +85,7 @@ var PRODUCTS = {
   '11': { name: '몽벨 UL 모노 파우치',    url: 'https://smartstore.naver.com/highqual_japan/products/13132629013' },
   '12': { name: '히스테릭글래머 목걸이',  url: 'https://mkt.shopping.naver.com/link/68d4fd9134805940cb838544' },
   '13': { name: '무인양품 더블 지퍼 케이스', url: 'https://mkt.shopping.naver.com/link/6b1f5f016445a30ac8d0dd72', img: 'img/13.jpg' },
+  '14': { name: '무인양품 행잉 세면용구 케이스', url: 'https://mkt.shopping.naver.com/link/6b2c7a26d5ca0b1a215d8630', img: 'img/14.jpg', badge: '✅ 무인양품 정품' },
 };
 // ────────────────────────────────────────────────────────────
 
@@ -94,6 +96,7 @@ var url = product ? product.url : STORE;      // 없는 번호면 스토어 메�
 if (product) {
   document.getElementById('name').textContent = product.name;
   document.title = product.name + ' | 하이퀄리티재팬';
+  if (product.badge) document.getElementById('badgeOrigin').textContent = product.badge;
   if (product.img) {
     var ph = document.getElementById('photo');
     ph.src = product.img; ph.alt = product.name; ph.classList.remove('hidden');
