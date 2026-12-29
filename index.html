@@ -53,7 +53,7 @@
         <span class="badge hot">🚚 국내 재고 · 당일 발송</span>
         <span class="badge" id="badgeOrigin">🇯🇵 일본 정품</span>
       </div>
-      <p class="note" id="note">인스타 안에서는 네이버 로그인이 잘 안 돼요.<br>아래 버튼으로 열면 바로 구매할 수 있어요 🙌</p>
+      <p class="note" id="note">이 앱 안에서는 네이버 로그인이 잘 안 돼요.<br>아래 버튼으로 열면 바로 구매할 수 있어요 🙌</p>
 
       <a class="btn btn-main" id="btnNaver" href="#">네이버 앱으로 보기</a>
       <a class="btn btn-alt" id="btnBrowser" href="#">크롬으로 보기</a>
@@ -86,6 +86,10 @@ var PRODUCTS = {
   '12': { name: '히스테릭글래머 목걸이',  url: 'https://mkt.shopping.naver.com/link/68d4fd9134805940cb838544' },
   '13': { name: '무인양품 더블 지퍼 케이스', url: 'https://mkt.shopping.naver.com/link/6b1f5f016445a30ac8d0dd72', img: 'img/13.jpg' },
   '14': { name: '무인양품 행잉 세면용구 케이스', url: 'https://mkt.shopping.naver.com/link/6b2c7a26d5ca0b1a215d8630', img: 'img/14.jpg', badge: '✅ 무인양품 정품' },
+  '15': { name: '몽벨 백팩', url: 'https://mkt.shopping.naver.com/link/6930ea450c96d36586feb703' },
+  '16': { name: '무인양품 꺼내기 쉬운 파우치', url: 'https://mkt.shopping.naver.com/link/698f01786633073673b5dd33' },
+  '17': { name: '몽벨 어태쳐블 파우치', url: 'https://mkt.shopping.naver.com/link/6a3b6568bb3426556b4189cd' },
+  '18': { name: '칠판지우개 키링', url: 'https://mkt.shopping.naver.com/link/6996a4e17581c2424e6a1f13' },
 };
 // ────────────────────────────────────────────────────────────
 
@@ -108,7 +112,8 @@ if (product) {
 var ua = navigator.userAgent.toLowerCase();
 var isAndroid = /android/.test(ua);
 var isIOS = /iphone|ipad|ipod/.test(ua);
-var inApp = /instagram|fban|fbav|kakaotalk|line\/|everytimeapp|daumapps/.test(ua);
+var inApp = /instagram|fban|fbav|kakaotalk|line\/|everytimeapp|daumapps|musical_ly|trill_|trill\/|tiktok|bytedance|ultralite/.test(ua);
+var isTikTok = /musical_ly|trill_|trill\/|tiktok|bytedance|ultralite/.test(ua);
 
 function naverAppLink(u) {
   var q = 'inappbrowser?url=' + encodeURIComponent(u) + '&target=new&version=6';
@@ -126,6 +131,9 @@ document.getElementById('btnNaver').href = naverAppLink(url);
 document.getElementById('btnBrowser').href = browserLink(url);
 document.getElementById('btnBrowser').textContent = isIOS ? '사파리로 보기' : '크롬으로 보기';
 document.getElementById('btnStore').href = browserLink(STORE);
+
+// 틱톡에서 버튼이 안 눌릴 때를 위한 안내
+if (isTikTok) document.getElementById('help').innerHTML = '안 열리면 화면 위쪽 메뉴(···)에서<br>브라우저로 열기를 눌러 주세요';
 
 // 이미 크롬·사파리 같은 일반 브라우저로 열었으면 버튼 없이 바로 상품으로 이동
 if (!inApp && (isAndroid || isIOS)) {
